@@ -55,8 +55,8 @@ export const EditListingModal: React.FC<EditListingModalProps> = ({
         listing.status === 'pending_review' || listing.status === 'pending'
           ? 'pending_review'
           : listing.status === 'sold'
-          ? 'sold'
-          : 'published'
+            ? 'sold'
+            : 'published'
       );
       setContactPhone(listing.contactPhone || listing.contactWhatsApp || '');
     }
@@ -117,7 +117,7 @@ export const EditListingModal: React.FC<EditListingModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white dark:bg-brand-dark-surface rounded-2xl sm:rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col border border-brand-light-border dark:border-brand-dark-border shadow-elevated overflow-hidden">
-        
+
         {/* En-tête */}
         <div className="p-4 sm:p-5 border-b border-brand-light-border dark:border-brand-dark-border flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -136,7 +136,7 @@ export const EditListingModal: React.FC<EditListingModalProps> = ({
 
         {/* Formulaire */}
         <form onSubmit={handleSave} className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
-          
+
           {/* Titre */}
           <div className="space-y-1">
             <label className="font-semibold text-slate-700 dark:text-slate-200">Titre de l’annonce *</label>

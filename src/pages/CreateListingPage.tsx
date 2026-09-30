@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ArrowRight, ArrowLeft } from 'lucide-react';
 import { GlassmorphismCard } from '../components/ui/GlassmorphismCard';
 import { Button } from '../components/ui/Button';
 import { useToast } from '../contexts/ToastContext';
 import { listingService } from '../services/listing.service';
-import { LandTitleType } from '../types';
+import { LandTitleType, PropertyType } from '../types';
 
 import { ListingStepperHeader } from '../components/listing-create/ListingStepperHeader';
 import { StepPropertyLocation, LocationData } from '../components/listing-create/StepPropertyLocation';
@@ -17,44 +17,62 @@ import { useAuth } from '../contexts/AuthContext';
 
 export const CreateListingPage: React.FC = () => {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { user, proProfile, isAuthenticated } = useAuth();
   const { success, error } = useToast();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPublished, setIsPublished] = useState(false);
 
-  // État du formulaire réparti par étape
+  // Scroll instantané vers le haut lors du changement d'étape (comportement PWA fluide)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentStep]);
+
+  // État du formulaire sans valeurs par défaut forcées
   const [locationData, setLocationData] = useState<LocationData>({
-    propertyType: 'terrain',
+    propertyType: '',
     transactionType: 'vente',
-    city: 'Abidjan',
-    district: 'Cocody',
+    city: '',
+    district: '',
     address: '',
   });
 
   const [legalData, setLegalData] = useState<LegalTitleData>({
-    titleType: 'ACD',
+    titleType: '',
     titleNumber: '',
     hasDocumentUploaded: false,
   });
 
   const [pricingData, setPricingData] = useState<PricingDetailsData>({
     title: '',
-    surfaceM2: 500,
-    priceFCFA: 25000000,
+    surfaceM2: 0,
+    priceFCFA: 0,
     description: '',
-    hasWater: true,
-    hasElectricity: true,
-    hasRoadAccess: true,
+    hasWater: false,
+    hasElectricity: false,
+    hasRoadAccess: false,
     isFenced: false,
   });
 
+  // Coordonnées pré-remplies automatiquement à partir du compte connecté
   const [photosData, setPhotosData] = useState<PhotosContactData>({
-    photos: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800'],
-    contactName: '',
-    phoneCall: '',
-    phoneWhatsApp: '',
+    photos: [],
+    contactName: user?.name || proProfile?.companyName || '',
+    phoneCall: user?.phone || proProfile?.phoneCall || '',
+    phoneWhatsApp: proProfile?.phoneWhatsApp || user?.phone || '',
   });
+
+  // Synchronisation réactive si la session utilisateur charge de manière asynchrone
+  useEffect(() => {
+    if (user || proProfile) {
+      setPhotosData((prev) => ({
+        ...prev,
+        contactName: prev.contactName || user?.name || proProfile?.companyName || '',
+        phoneCall: prev.phoneCall || user?.phone || proProfile?.phoneCall || '',
+        phoneWhatsApp: prev.phoneWhatsApp || proProfile?.phoneWhatsApp || user?.phone || '',
+      }));
+    }
+  }, [user, proProfile]);
 
   const handleSubmit = async () => {
     if (!isAuthenticated) {
@@ -68,7 +86,7 @@ export const CreateListingPage: React.FC = () => {
       await listingService.createListing({
         title: pricingData.title,
         description: pricingData.description,
-        propertyType: locationData.propertyType,
+        propertyType: locationData.propertyType as PropertyType,
         transactionType: locationData.transactionType,
         priceFCFA: pricingData.priceFCFA,
         surfaceM2: pricingData.surfaceM2,
@@ -85,8 +103,6 @@ export const CreateListingPage: React.FC = () => {
         contactName: photosData.contactName,
         phoneCall: photosData.phoneCall,
         phoneWhatsApp: photosData.phoneWhatsApp || photosData.phoneCall,
-        latitude: locationData.latitude,
-        longitude: locationData.longitude,
       });
 
       setIsPublished(true);

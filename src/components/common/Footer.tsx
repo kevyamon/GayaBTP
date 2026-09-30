@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   return (
     <footer id="main-footer" className="bg-slate-900 text-slate-300 border-t border-slate-800 pt-10 lg:pt-16 pb-10 lg:pb-12 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* En-tête Compact Mobile & Présentation Desktop */}
         <div className="flex flex-col lg:hidden pb-6 border-b border-slate-800 space-y-4">
           <div className="flex items-center justify-between">
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
 
         {/* Grille des Colonnes (Toujours visible sur desktop, accordéon sur mobile) */}
         <div className={`pt-6 lg:pt-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 pb-12 border-b border-slate-800 ${isMobileExpanded ? 'grid' : 'hidden lg:grid'}`}>
-          
+
           {/* Colonne 1 & 2 : Présentation Desktop */}
           <div className="hidden lg:block lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">

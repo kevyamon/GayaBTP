@@ -92,10 +92,10 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
         coverImage: coverImage.trim(),
         ...(isPro
           ? {
-              companyName: companyName.trim() || name.trim(),
-              phoneWhatsApp: phoneWhatsApp.trim() || phone.trim(),
-              specialties: specialties.split(',').map((s) => s.trim()).filter(Boolean),
-            }
+            companyName: companyName.trim() || name.trim(),
+            phoneWhatsApp: phoneWhatsApp.trim() || phone.trim(),
+            specialties: specialties.split(',').map((s) => s.trim()).filter(Boolean),
+          }
           : {}),
       });
 
@@ -112,7 +112,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white dark:bg-brand-dark-surface rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col border border-brand-light-border dark:border-brand-dark-border shadow-elevated overflow-hidden">
-        
+
         {/* En-tête Modale */}
         <div className="p-4 sm:p-5 border-b border-brand-light-border dark:border-brand-dark-border flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
@@ -130,7 +130,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
 
         {/* Corps Formulaire */}
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
-          
+
           {/* 1. Photo de Couverture (Galerie + Présélections) */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
@@ -179,9 +179,8 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({ isOpen, onCl
                   key={idx}
                   type="button"
                   onClick={() => setCoverImage(url)}
-                  className={`relative h-12 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
-                    coverImage === url ? 'border-brand-primary ring-2 ring-brand-primary/30 scale-[1.02]' : 'border-transparent opacity-70 hover:opacity-100'
-                  }`}
+                  className={`relative h-12 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${coverImage === url ? 'border-brand-primary ring-2 ring-brand-primary/30 scale-[1.02]' : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
                 >
                   <img src={url} alt={`Preset ${idx + 1}`} className="w-full h-full object-cover" />
                 </button>

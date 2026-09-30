@@ -15,8 +15,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, featured = fa
   const isTopSecurity = listing.titleType === 'ACD' || listing.titleType === 'CMP';
   const whatsappUrl = listing.contactWhatsApp
     ? `https://wa.me/${listing.contactWhatsApp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-        `Bonjour, je vous contacte depuis GayaBTP au sujet de votre offre : "${listing.title}" (${formatFCFA(listing.priceFCFA)})`
-      )}`
+      `Bonjour, je vous contacte depuis GayaBTP au sujet de votre offre : "${listing.title}" (${formatFCFA(listing.priceFCFA)})`
+    )}`
     : null;
 
   return (
@@ -28,9 +28,8 @@ export const ListingCard: React.FC<ListingCardProps> = ({ listing, featured = fa
       <GlassmorphismCard
         intensity="medium"
         interactive
-        className={`flex flex-col justify-between flex-1 relative z-10 !border-2 !border-brand-primary dark:!border-brand-primary shadow-sm hover:!border-brand-primary-hover transition-colors ${
-          featured ? 'ring-2 ring-brand-accent' : ''
-        }`}
+        className={`flex flex-col justify-between flex-1 relative z-10 !border-2 !border-brand-primary dark:!border-brand-primary shadow-sm hover:!border-brand-primary-hover transition-colors ${featured ? 'ring-2 ring-brand-accent' : ''
+          }`}
       >
         {/* Badge d’angle Titre Sécurisé — Positionné à l'angle supérieur droit */}
         {isTopSecurity && (

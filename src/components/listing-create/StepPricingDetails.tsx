@@ -17,7 +17,7 @@ export interface PricingDetailsData {
 }
 
 interface StepProps {
-  propertyType: PropertyType;
+  propertyType: PropertyType | '';
   data: PricingDetailsData;
   onChange: (data: PricingDetailsData) => void;
   onNext: () => void;

@@ -1,18 +1,16 @@
 import React, { useMemo } from 'react';
-import { MapPin, Navigation, ArrowRight } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import { PropertyType } from '../../types';
 import { IVORY_COAST_LOCATIONS } from '../../theme/theme';
 import { CustomSelect, SelectOption } from '../ui/CustomSelect';
 import { Button } from '../ui/Button';
 
 export interface LocationData {
-  propertyType: PropertyType;
+  propertyType: PropertyType | '';
   transactionType: 'vente' | 'location';
   city: string;
   district: string;
   address: string;
-  latitude?: number;
-  longitude?: number;
 }
 
 interface StepProps {
@@ -48,24 +46,12 @@ export const StepPropertyLocation: React.FC<StepProps> = ({ data, onChange, onNe
     }));
   }, [activeDistricts]);
 
-  const handleGetCoordinates = () => {
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          onChange({
-            ...data,
-            latitude: Number(pos.coords.latitude.toFixed(6)),
-            longitude: Number(pos.coords.longitude.toFixed(6)),
-          });
-        },
-        () => {
-          // Ignorer en silence
-        }
-      );
-    }
-  };
-
-  const isComplete = data.propertyType && data.city && data.district && data.address.trim().length > 3;
+  const isComplete = Boolean(
+    data.propertyType &&
+    data.city &&
+    data.district &&
+    data.address.trim().length > 3
+  );
 
   return (
     <div className="space-y-6">
@@ -107,6 +93,7 @@ export const StepPropertyLocation: React.FC<StepProps> = ({ data, onChange, onNe
           value={data.propertyType}
           onChange={(val) => onChange({ ...data, propertyType: val as PropertyType })}
           options={PROPERTY_OPTIONS}
+          placeholder="Sélectionnez la typologie du bien"
           modalTitle="Typologie du bien"
           modalSubtitle="Sélectionnez la catégorie foncière ou immobilière"
         />
@@ -120,10 +107,10 @@ export const StepPropertyLocation: React.FC<StepProps> = ({ data, onChange, onNe
           value={data.city}
           onChange={(val) => {
             const newCity = String(val);
-            const firstDistrict = IVORY_COAST_LOCATIONS.find((l) => l.city === newCity)?.districts[0] || '';
-            onChange({ ...data, city: newCity, district: firstDistrict });
+            onChange({ ...data, city: newCity, district: '' });
           }}
           options={cityOptions}
+          placeholder="Sélectionnez votre ville"
           searchable={true}
           modalTitle="Ville en Côte d’Ivoire"
         />
@@ -134,8 +121,9 @@ export const StepPropertyLocation: React.FC<StepProps> = ({ data, onChange, onNe
           value={data.district}
           onChange={(val) => onChange({ ...data, district: String(val) })}
           options={districtOptions}
+          placeholder={data.city ? 'Sélectionnez votre commune' : 'Sélectionnez d’abord une ville'}
           searchable={true}
-          disabled={districtOptions.length === 0}
+          disabled={!data.city || districtOptions.length === 0}
           modalTitle="Commune / Secteur"
         />
       </div>
@@ -154,29 +142,6 @@ export const StepPropertyLocation: React.FC<StepProps> = ({ data, onChange, onNe
           onChange={(e) => onChange({ ...data, address: e.target.value })}
           className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-brand border border-slate-200 dark:border-slate-800 bg-white dark:bg-brand-dark text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-brand-primary focus:outline-none shadow-sm"
         />
-      </div>
-
-      {/* 4. Coordonnées GPS (Optionnelles) */}
-      <div className="p-3.5 rounded-brand bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="text-xs">
-          <div className="font-bold text-slate-800 dark:text-slate-200">
-            Coordonnées GPS de la parcelle
-          </div>
-          <div className="text-[11px] text-slate-500 dark:text-slate-400">
-            {data.latitude && data.longitude
-              ? `Lat : ${data.latitude}, Long : ${data.longitude}`
-              : 'Facilite la localisation satellite sur la carte interactive.'}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleGetCoordinates}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-brand bg-brand-secondary/15 text-brand-secondary hover:bg-brand-secondary/25 transition-colors cursor-pointer shrink-0"
-        >
-          <Navigation className="w-3.5 h-3.5" />
-          <span>{data.latitude ? 'Actualiser le point GPS' : 'Pointer ma position GPS'}</span>
-        </button>
       </div>
 
       {/* Bouton de progression */}

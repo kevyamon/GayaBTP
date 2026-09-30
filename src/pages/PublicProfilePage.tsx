@@ -14,7 +14,6 @@ import {
   Tag,
   ShieldCheck,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { userService, IPublicUserProfile } from '../services/user.service';
 import { listingService } from '../services/listing.service';
@@ -171,7 +170,6 @@ export const PublicProfilePage: React.FC = () => {
 
             {isPro && proProfile?.companyName && (
               <p className="text-xs sm:text-sm font-semibold text-brand-primary dark:text-sky-300 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" />
                 <span>Entreprise : {proProfile.companyName}</span>
                 {proProfile.yearsOfExperience ? ` • ${proProfile.yearsOfExperience} ans d'expérience` : ''}
               </p>

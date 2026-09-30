@@ -51,7 +51,7 @@ export const DashboardOverviewTab: React.FC = () => {
     <div className="space-y-6">
       {/* Grille des Cartes Statistiques / Informations Clés */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        
+
         {/* Carte 1 : Type de Compte */}
         <div className="p-5 rounded-2xl bg-white dark:bg-brand-dark-surface border border-brand-light-border dark:border-brand-dark-border shadow-soft">
           <div className="flex items-center justify-between">

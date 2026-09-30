@@ -26,11 +26,10 @@ export const DashboardProTab: React.FC = () => {
           </div>
 
           <span
-            className={`px-3 py-1 rounded-full text-xs font-bold ${
-              isVerified
+            className={`px-3 py-1 rounded-full text-xs font-bold ${isVerified
                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200'
                 : 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'
-            }`}
+              }`}
           >
             {isVerified ? 'Profil Certifié Conforme' : 'Dossier en attente de validation'}
           </span>

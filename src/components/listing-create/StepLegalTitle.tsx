@@ -6,7 +6,7 @@ import { CustomSelect, SelectOption } from '../ui/CustomSelect';
 import { Button } from '../ui/Button';
 
 export interface LegalTitleData {
-  titleType: LandTitleType | 'approbation' | 'bail_emphytéotique';
+  titleType: LandTitleType | 'approbation' | 'bail_emphytéotique' | '';
   titleNumber: string;
   lotNumber?: string;
   ilotNumber?: string;
@@ -55,7 +55,7 @@ export const StepLegalTitle: React.FC<StepProps> = ({ data, onChange, onNext, on
     }
   };
 
-  const isComplete = data.titleType && data.titleNumber.trim().length > 2;
+  const isComplete = Boolean(data.titleType && data.titleNumber.trim().length > 2);
 
   return (
     <div className="space-y-6">
@@ -66,6 +66,7 @@ export const StepLegalTitle: React.FC<StepProps> = ({ data, onChange, onNext, on
         value={data.titleType}
         onChange={(val) => onChange({ ...data, titleType: val })}
         options={TITLE_OPTIONS}
+        placeholder="Sélectionnez le type de titre juridique"
         modalTitle="Titre Juridique Détenu"
         modalSubtitle="Sélectionnez l’acte officiel attestant de vos droits de propriété"
       />

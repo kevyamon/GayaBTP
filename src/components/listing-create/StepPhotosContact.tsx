@@ -24,13 +24,6 @@ export const StepPhotosContact: React.FC<StepProps> = ({
   onPrev,
   isLoading,
 }) => {
-
-  const handleAddSamplePhoto = (url: string) => {
-    if (!data.photos.includes(url)) {
-      onChange({ ...data, photos: [...data.photos, url] });
-    }
-  };
-
   const handleRemovePhoto = (index: number) => {
     const updated = data.photos.filter((_, i) => i !== index);
     onChange({ ...data, photos: updated });
@@ -101,31 +94,6 @@ export const StepPhotosContact: React.FC<StepProps> = ({
             <input type="file" multiple accept="image/*" onChange={handleFileUpload} className="hidden" />
           </label>
         </div>
-
-        {/* Suggestion d'images types pour test rapide si la liste est vide */}
-        {data.photos.length === 0 && (
-          <div className="pt-2">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
-              Suggestions d’images d’illustration pour votre annonce :
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {[
-                { label: 'Terrain Borné Bingerville', url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800' },
-                { label: 'Villa Moderne Cocody', url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800' },
-                { label: 'Lotissement Viabilisé', url: 'https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800' },
-              ].map((sample) => (
-                <button
-                  key={sample.label}
-                  type="button"
-                  onClick={() => handleAddSamplePhoto(sample.url)}
-                  className="px-2.5 py-1 rounded-brand text-[11px] font-semibold bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/20 border border-brand-primary/30 transition-colors cursor-pointer"
-                >
-                  + {sample.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       {/* 2. Coordonnées de contact direct */}

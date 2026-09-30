@@ -5,7 +5,6 @@ import {
   Clock,
   LogOut,
   Building,
-  Sparkles,
   MapPin,
   Calendar,
   Edit3,
@@ -192,7 +191,6 @@ export const DashboardHeader: React.FC = () => {
             {/* Fiche Entreprise (Si Pro) */}
             {isPro && proProfile?.companyName && (
               <p className="text-xs sm:text-sm font-semibold text-brand-primary dark:text-sky-300 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" />
                 <span>Entreprise : {proProfile.companyName}</span>
                 {proProfile.yearsOfExperience ? ` • ${proProfile.yearsOfExperience} ans d'expérience` : ''}
               </p>
