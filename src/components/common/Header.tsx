@@ -7,6 +7,10 @@ import {
   Users,
   Calculator,
   Briefcase,
+  GraduationCap,
+  CreditCard,
+  BookOpen,
+  HelpCircle,
   ChevronLeft,
   ChevronRight,
   PlusCircle,
@@ -45,6 +49,10 @@ export const Header: React.FC = () => {
     { name: 'Annuaire Pros BTP', path: '/pros', icon: Users },
     { name: 'Calculateur Foncier', path: '/calculateur', icon: Calculator },
     { name: 'Emplois & Stages', path: '/emplois', icon: Briefcase },
+    { name: 'Écoles BTP', path: '/ecoles', icon: GraduationCap },
+    { name: 'Blog & Guides', path: '/blog', icon: BookOpen },
+    { name: 'FAQ', path: '/faq', icon: HelpCircle },
+    { name: 'Tarifs & Abonnements', path: '/tarifs', icon: CreditCard },
   ];
 
   const isActive = (path: string) => {
@@ -70,19 +78,14 @@ export const Header: React.FC = () => {
   const handleScroll = (direction: 'left' | 'right') => {
     const el = navScrollRef.current;
     if (!el) return;
-    const scrollAmount = 160;
-    el.scrollBy({
-      left: direction === 'right' ? scrollAmount : -scrollAmount,
-      behavior: 'smooth',
-    });
+    el.scrollBy({ left: direction === 'right' ? 160 : -160, behavior: 'smooth' });
   };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 dark:bg-brand-dark/95 backdrop-blur-md border-b border-brand-light-border dark:border-brand-dark-border">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-3">
-          
-          {/* Bouton Retour Mobile + Logo Officiel */}
+          {/* Logo & Retour Mobile */}
           <div className="flex items-center gap-2 shrink-0">
             {location.pathname !== '/' && (
               <button
@@ -97,11 +100,7 @@ export const Header: React.FC = () => {
 
             <Link to="/" className="flex items-center gap-2 group shrink-0">
               <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden ring-2 ring-brand-primary/25 dark:ring-white/15 shadow-sm flex items-center justify-center bg-white dark:bg-brand-dark-surface shrink-0 group-hover:scale-105 transition-transform duration-200">
-                <img
-                  src="/logo.png"
-                  alt="Logo GayaBTP"
-                  className="w-full h-full object-cover rounded-full"
-                />
+                <img src="/logo.png" alt="Logo GayaBTP" className="w-full h-full object-cover rounded-full" />
               </div>
               <span className="font-title text-xl sm:text-3xl tracking-wide text-brand-secondary dark:text-white leading-none">
                 Gaya<span className="text-brand-primary">BTP</span>
@@ -109,7 +108,7 @@ export const Header: React.FC = () => {
             </Link>
           </div>
 
-          {/* Navigation Bureau — Style TabBar Épuré */}
+          {/* Navigation Bureau */}
           <div className="hidden lg:flex items-center relative flex-1 max-w-md xl:max-w-xl 2xl:max-w-2xl bg-slate-100/90 dark:bg-brand-dark-surface/90 border border-brand-light-border dark:border-brand-dark-border rounded-full p-1 shadow-sm backdrop-blur-md mx-2">
             {canScrollLeft && (
               <button
@@ -162,37 +161,32 @@ export const Header: React.FC = () => {
             )}
           </div>
 
-          {/* Actions & Boutons d'accès */}
+          {/* Actions & Connexion */}
           <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
             <ThemeToggle />
 
             {isAuthenticated ? (
               <Link to="/dashboard" className="shrink-0">
-                <Button variant="outline" size="sm" leftIcon={<UserCheck className="w-4 h-4 shrink-0" />} className="whitespace-nowrap">
+                <Button variant="outline" size="sm" leftIcon={<UserCheck className="w-4 h-4 shrink-0" />}>
                   {user?.name.split(' ')[0] || 'Mon Compte'}
                 </Button>
               </Link>
             ) : (
               <Link to="/login" className="shrink-0">
-                <Button variant="ghost" size="sm" leftIcon={<LogIn className="w-4 h-4 shrink-0" />} className="whitespace-nowrap">
+                <Button variant="ghost" size="sm" leftIcon={<LogIn className="w-4 h-4 shrink-0" />}>
                   Connexion
                 </Button>
               </Link>
             )}
 
             <Link to="/publier" className="shrink-0">
-              <Button
-                variant="primary"
-                size="sm"
-                leftIcon={<PlusCircle className="w-4 h-4 shrink-0" />}
-                className="shadow-md whitespace-nowrap px-3.5 sm:px-4"
-              >
+              <Button variant="primary" size="sm" leftIcon={<PlusCircle className="w-4 h-4 shrink-0" />} className="shadow-md">
                 Publier une annonce
               </Button>
             </Link>
           </div>
 
-          {/* Contrôles Mobile : Toggle Thème + Bouton Hamburger */}
+          {/* Contrôles Mobile */}
           <div className="flex items-center gap-1.5 lg:hidden">
             <ThemeToggle />
             <button
@@ -204,16 +198,13 @@ export const Header: React.FC = () => {
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
-
         </div>
       </div>
 
-      {/* Menu Déroulant Mobile Amélioré & Non-Redondant */}
+      {/* Menu Mobile Déroulant */}
       {isMobileMenuOpen && (
         <div className="lg:hidden border-b border-brand-light-border dark:border-brand-dark-border bg-white dark:bg-brand-dark-surface animate-in slide-in-from-top-2 duration-200 shadow-elevated">
           <div className="px-4 py-4 flex flex-col gap-2">
-            
-            {/* Liens de Navigation */}
             <div className="grid grid-cols-2 gap-1.5 pb-2 border-b border-slate-100 dark:border-white/10">
               {navLinks.map((link) => {
                 const Icon = link.icon;
@@ -236,9 +227,8 @@ export const Header: React.FC = () => {
               })}
             </div>
 
-            {/* Actions Primaires */}
             <Link to="/publier" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button variant="primary" fullWidth leftIcon={<PlusCircle className="w-4 h-4" />} className="shadow-md text-xs sm:text-sm">
+              <Button variant="primary" fullWidth leftIcon={<PlusCircle className="w-4 h-4" />}>
                 Publier une annonce
               </Button>
             </Link>
@@ -279,4 +269,3 @@ export const Header: React.FC = () => {
     </header>
   );
 };
-

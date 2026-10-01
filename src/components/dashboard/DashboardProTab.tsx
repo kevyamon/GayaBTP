@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2, Clock, Building, Award, Upload, Phone, MapPin } from 'lucide-react';
+import { Building, Award, Upload, Phone, MapPin } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 export const DashboardProTab: React.FC = () => {

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { X, User, Phone, MapPin, Building, Image, Camera, Loader2, Save, Upload } from 'lucide-react';
+import { X, User, Image, Camera, Loader2, Save, Upload } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { uploadService } from '../../services/upload.service';

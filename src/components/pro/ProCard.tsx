@@ -28,8 +28,32 @@ export const ProCard: React.FC<ProCardProps> = ({ pro, onContactClick }) => {
         interactive
         className="flex flex-col justify-between flex-1 relative z-10 !border-2 !border-brand-primary dark:!border-brand-primary shadow-sm hover:!border-brand-primary-hover transition-colors"
       >
-        {/* Badge d’angle Gaya Vérifié — Collé à l'angle supérieur droit */}
-        {pro.isVerified && (
+        {/* Badge d’angle d'abonnement & certification */}
+        {(pro.badgeTier === 'gold' || pro.planSlug === 'premium') ? (
+          <div
+            className="absolute top-0 right-0 z-30 flex items-center gap-1.5 pl-3.5 pr-3 pt-1.5 pb-1.5 rounded-bl-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-[11px] shadow-sm tracking-tight border-b border-l border-amber-300 select-none backdrop-blur-sm"
+            title="Membre Premium Gold GayaBTP"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 stroke-[2.5] text-slate-950" />
+            <span>Or VIP</span>
+          </div>
+        ) : (pro.badgeTier === 'silver' || pro.planSlug === 'pro') ? (
+          <div
+            className="absolute top-0 right-0 z-30 flex items-center gap-1.5 pl-3.5 pr-3 pt-1.5 pb-1.5 rounded-bl-2xl bg-gradient-to-r from-slate-200 to-slate-300 text-slate-900 font-bold text-[11px] shadow-sm tracking-tight border-b border-l border-white/60 dark:border-slate-700 select-none backdrop-blur-sm"
+            title="Membre Professionnel Pro GayaBTP"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 stroke-[2.5] text-slate-900" />
+            <span>Pro Argent</span>
+          </div>
+        ) : (pro.badgeTier === 'bronze' || pro.planSlug === 'starter') ? (
+          <div
+            className="absolute top-0 right-0 z-30 flex items-center gap-1.5 pl-3.5 pr-3 pt-1.5 pb-1.5 rounded-bl-2xl bg-amber-700/20 text-amber-800 dark:text-amber-300 font-bold text-[11px] shadow-sm tracking-tight border-b border-l border-amber-600/30 select-none backdrop-blur-sm"
+            title="Membre Starter GayaBTP"
+          >
+            <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+            <span>Starter</span>
+          </div>
+        ) : pro.isVerified ? (
           <div
             className="absolute top-0 right-0 z-30 flex items-center gap-1.5 pl-3.5 pr-3 pt-1.5 pb-1.5 rounded-bl-2xl bg-brand-accent text-slate-900 font-bold text-[11px] shadow-sm tracking-tight border-b border-l border-white/60 dark:border-white/20 select-none backdrop-blur-sm"
             title="Professionnel vérifié et certifié par l’équipe technique GayaBTP"
@@ -37,7 +61,7 @@ export const ProCard: React.FC<ProCardProps> = ({ pro, onContactClick }) => {
             <Check className="w-3.5 h-3.5 stroke-[3] text-slate-900" />
             <span>Gaya Vérifié</span>
           </div>
-        )}
+        ) : null}
 
         {/* Contenu de la carte avec espacement et padding interne */}
         <div className="p-5 sm:p-6 flex flex-col justify-between space-y-5 flex-1">

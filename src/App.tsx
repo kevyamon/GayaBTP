@@ -27,12 +27,17 @@ import { GlassmorphismDemoPage } from './pages/GlassmorphismDemoPage';
 import { CalculatorPage } from './pages/CalculatorPage';
 import { CreateListingPage } from './pages/CreateListingPage';
 import { JobsPage } from './pages/JobsPage';
+import { SchoolsPage } from './pages/SchoolsPage';
 
 // Pages Sprint 4 (Authentification & Espace Utilisateur)
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { UserDashboardPage } from './pages/UserDashboardPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
+import { SubscriptionPage } from './pages/SubscriptionPage';
+import { BlogPage } from './pages/BlogPage';
+import { BlogPostDetailPage } from './pages/BlogPostDetailPage';
+import { FaqPage } from './pages/FaqPage';
 import { AuthGuard } from './components/auth/AuthGuard';
 
 const AppContent: React.FC = () => {
@@ -80,6 +85,8 @@ const AppContent: React.FC = () => {
           <Route path="/calculateur" element={<CalculatorPage />} />
           <Route path="/publier" element={<CreateListingPage />} />
           <Route path="/emplois" element={<JobsPage />} />
+          <Route path="/ecoles" element={<SchoolsPage />} />
+          <Route path="/formations" element={<SchoolsPage />} />
 
           {/* SPRINT 4 (Authentification & Espace Personnel) */}
           <Route path="/login" element={<LoginPage />} />
@@ -94,7 +101,9 @@ const AppContent: React.FC = () => {
               </AuthGuard>
             }
           />
-          <Route path="/mon-compte" element={<Navigate to="/dashboard" replace />} />
+          {/* SPRINT 5 (Monétisation SaaS & Abonnements GeniusPay) */}
+          <Route path="/tarifs" element={<SubscriptionPage />} />
+          <Route path="/abonnements" element={<SubscriptionPage />} />
 
           {/* SPRINT 8 (Back-Office Administrateur Forteresse & Protection 404) */}
           <Route path="/cockpit-system" element={<AdminDashboardPage />} />
@@ -115,11 +124,15 @@ const AppContent: React.FC = () => {
             }
           />
 
+          {/* SPRINT 4 & 5 (Contenus Editoriaux, Guides & FAQ) */}
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:id" element={<BlogPostDetailPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+
           {/* Banc d'essai Glassmorphism */}
           <Route path="/glassmorphism-demo" element={<GlassmorphismDemoPage />} />
 
           {/* Redirections douces */}
-          <Route path="/blog" element={<Navigate to="/" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

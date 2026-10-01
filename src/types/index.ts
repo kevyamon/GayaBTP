@@ -35,6 +35,7 @@ export interface IProProfile {
   userId: string;
   accountType: 'artisan' | 'entreprise';
   companyName: string;
+  category?: string;
   specialties: string[];
   city: string;
   district?: string;
@@ -47,12 +48,20 @@ export interface IProProfile {
   verificationStatus: 'not_requested' | 'pending' | 'verified' | 'rejected' | 'approved';
   hasProBadge: boolean;
   subscriptionPlan?: string;
+  subscriptionId?: string;
   avatarUrl?: string;
   coverUrl?: string;
   coverImage?: string;
   completedProjectsCount?: number;
   services?: IProServiceItem[];
   portfolio?: IProProjectItem[];
+  badgeTier?: 'none' | 'bronze' | 'silver' | 'gold';
+  planSlug?: 'none' | 'starter' | 'pro' | 'premium';
+  priorityRank?: number;
+  maxServicesAllowed?: number;
+  isFeaturedHome?: boolean;
+  unlimitedQuotes?: boolean;
+  subscriptionExpiresAt?: string;
 }
 
 export type PropertyType =
@@ -76,6 +85,9 @@ export type LandTitleType =
   | 'arrete_concession'
   | 'lettre_attribution'
   | 'bail_emphytéotique'
+  | 'Lettre d’Attribution'
+  | 'Approbation'
+  | 'Titre Foncier'
   | 'autre';
 
 export type ListingStatus =
@@ -92,9 +104,13 @@ export type ListingStatus =
 export interface IListingOwner {
   _id: string;
   name: string;
-  email: string;
+  email?: string;
   phone?: string;
   role?: string;
+  avatar?: string;
+  avatarUrl?: string;
+  city?: string;
+  isVerified?: boolean;
 }
 
 export interface IListing {
@@ -168,4 +184,3 @@ export interface ApiResponse<T> {
     details?: Array<{ field: string; message: string }>;
   };
 }
-

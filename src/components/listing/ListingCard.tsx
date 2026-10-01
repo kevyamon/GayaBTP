@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Maximize2, Phone, MessageCircle, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { MapPin, Maximize2, Phone, MessageCircle, ArrowRight, Check } from 'lucide-react';
 import { IListing } from '../../types';
 import { Button } from '../ui/Button';
 import { GlassmorphismCard } from '../ui/GlassmorphismCard';

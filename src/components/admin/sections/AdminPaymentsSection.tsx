@@ -5,11 +5,12 @@ import {
   ChevronLeft,
   ChevronRight,
   Loader2,
+  FileText,
 } from 'lucide-react';
 import { adminService, IPaymentItem } from '../../../services/admin.service';
 import { IPagination } from '../../../types';
 import { useToast } from '../../../contexts/ToastContext';
-
+import { AdminReceiptModal } from './AdminReceiptModal';
 
 export const AdminPaymentsSection: React.FC = () => {
   const { error } = useToast();
@@ -19,6 +20,7 @@ export const AdminPaymentsSection: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedReceiptPayment, setSelectedReceiptPayment] = useState<IPaymentItem | null>(null);
 
   const loadPayments = useCallback(async (page = 1) => {
     setIsLoading(true);
@@ -123,7 +125,8 @@ export const AdminPaymentsSection: React.FC = () => {
                   <th className="py-3.5 px-4">Client</th>
                   <th className="py-3.5 px-4">Formule / Service</th>
                   <th className="py-3.5 px-4">Montant & Méthode</th>
-                  <th className="py-3.5 px-4 text-right">Statut</th>
+                  <th className="py-3.5 px-4 text-center">Statut</th>
+                  <th className="py-3.5 px-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-white/5">
@@ -159,7 +162,7 @@ export const AdminPaymentsSection: React.FC = () => {
                           {item.paymentMethod || 'Mobile Money'}
                         </p>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3 px-4 text-center">
                         <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
                           item.status === 'verified'
                             ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
@@ -169,6 +172,16 @@ export const AdminPaymentsSection: React.FC = () => {
                         }`}>
                           {item.status === 'verified' ? 'Encaissé' : item.status === 'pending' ? 'En attente' : 'Échoué'}
                         </span>
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedReceiptPayment(item)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-brand-primary hover:text-white dark:hover:bg-brand-primary text-slate-700 dark:text-slate-200 text-xs font-bold transition-all cursor-pointer"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>Reçu</span>
+                        </button>
                       </td>
                     </tr>
                   );
@@ -187,7 +200,7 @@ export const AdminPaymentsSection: React.FC = () => {
                 type="button"
                 disabled={pagination.page <= 1}
                 onClick={() => loadPayments(pagination.page - 1)}
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 disabled:opacity-40"
+                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -195,7 +208,7 @@ export const AdminPaymentsSection: React.FC = () => {
                 type="button"
                 disabled={pagination.page >= pagination.totalPages}
                 onClick={() => loadPayments(pagination.page + 1)}
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 disabled:opacity-40"
+                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 disabled:opacity-40 cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -203,6 +216,13 @@ export const AdminPaymentsSection: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Modale de visualisation de reçu */}
+      <AdminReceiptModal
+        isOpen={selectedReceiptPayment !== null}
+        payment={selectedReceiptPayment}
+        onClose={() => setSelectedReceiptPayment(null)}
+      />
     </div>
   );
 };
