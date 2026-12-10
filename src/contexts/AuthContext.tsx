@@ -9,6 +9,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  refreshUser: () => Promise<IUser | null>;
   setUserSession: (user: IUser, token: string, proProfile?: IProProfile) => void;
   updateUserProfile: (payload: Partial<IUser & { companyName?: string; specialties?: string[]; phoneWhatsApp?: string }>) => Promise<void>;
 }
@@ -20,7 +21,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [proProfile, setProProfile] = useState<IProProfile | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Tentative de récupération de session au chargement initial via cookie HttpOnly
+  const refreshUser = async (): Promise<IUser | null> => {
+    try {
+      const { data } = await api.get('/auth/me');
+      if (data.success && data.data) {
+        setUser(data.data.user);
+        setProProfile(data.data.proProfile || null);
+        return data.data.user;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  };
+
   useEffect(() => {
     const fetchMe = async () => {
       try {
@@ -43,7 +57,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const setUserSession = (newUser: IUser, token: string, newProProfile?: IProProfile) => {
     setAccessToken(token);
     setUser(newUser);
-    if (newProProfile) setProProfile(newProProfile);
+    if (newProProfile) {
+      setProProfile(newProProfile);
+    } else {
+      setProProfile(null);
+    }
   };
 
   const updateUserProfile = async (
@@ -57,10 +75,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const login = async (email: string, password: string) => {
-    const { data } = await api.post('/auth/login', { email, password });
-    if (data.success && data.data) {
-      const token = data.data.accessToken || data.data.tokens?.accessToken || '';
-      setUserSession(data.data.user, token, data.data.proProfile);
+    setIsLoading(true);
+    try {
+      const { data } = await api.post('/auth/login', { email, password });
+      if (data.success && data.data) {
+        const token = data.data.accessToken || data.data.tokens?.accessToken || '';
+        setAccessToken(token);
+        // Toujours récupérer immédiatement le profil complet à jour depuis /auth/me
+        const { data: meData } = await api.get('/auth/me');
+        if (meData.success && meData.data) {
+          setUser(meData.data.user);
+          setProProfile(meData.data.proProfile || null);
+        } else {
+          setUser(data.data.user);
+          setProProfile(data.data.proProfile || null);
+        }
+      }
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -83,6 +115,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         login,
         logout,
+        refreshUser,
         setUserSession,
         updateUserProfile,
       }}

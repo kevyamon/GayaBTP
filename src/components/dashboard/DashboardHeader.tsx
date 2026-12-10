@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   User,
   CheckCircle2,
@@ -18,14 +18,14 @@ import { useNavigate } from 'react-router-dom';
 import { EditProfileModal } from './EditProfileModal';
 import { ChangePasswordModal } from './ChangePasswordModal';
 
-const DEFAULT_COVER = 'https://images.unsplash.com/photo-1541888946425-d0fbb186156a?auto=format&fit=crop&w=1200&q=80';
-
 export const DashboardHeader: React.FC = () => {
   const { user, proProfile, logout } = useAuth();
   const { success } = useToast();
   const navigate = useNavigate();
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [coverError, setCoverError] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
 
   const handleLogout = async () => {
     await logout();
@@ -34,11 +34,24 @@ export const DashboardHeader: React.FC = () => {
   };
 
   const isPro = user?.role === 'professionnel';
-  const isVerified = proProfile?.verificationStatus === 'approved' || proProfile?.isVerified;
-  const coverUrl = user?.coverImage || proProfile?.coverImage || proProfile?.coverUrl || DEFAULT_COVER;
+  const verificationStatus = proProfile?.verificationStatus;
+  const isVerified =
+    verificationStatus === 'approved' ||
+    verificationStatus === 'verified' ||
+    proProfile?.isVerified;
+  const isPendingVerification = verificationStatus === 'pending';
+  const coverUrl = user?.coverImage || proProfile?.coverImage || proProfile?.coverUrl || '';
   const avatarUrl = user?.avatar || proProfile?.avatarUrl;
   const city = user?.city || proProfile?.city || 'Abidjan';
   const bio = user?.bio || proProfile?.bio;
+
+  useEffect(() => {
+    setCoverError(false);
+  }, [coverUrl]);
+
+  useEffect(() => {
+    setAvatarError(false);
+  }, [avatarUrl]);
 
   const memberSince = user?.createdAt
     ? new Date(user.createdAt).toLocaleDateString('fr-FR', {
@@ -52,12 +65,21 @@ export const DashboardHeader: React.FC = () => {
       <div className="bg-white dark:bg-brand-dark-surface rounded-2xl sm:rounded-3xl border border-brand-light-border dark:border-brand-dark-border shadow-soft overflow-hidden">
         
         {/* 1. Photo de Couverture / Bannière Immersive */}
-        <div className="relative h-36 sm:h-52 w-full bg-slate-900 overflow-hidden">
-          <img
-            src={coverUrl}
-            alt="Couverture du profil"
-            className="w-full h-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
-          />
+        <div className="relative h-36 sm:h-52 w-full bg-slate-950 overflow-hidden">
+          {coverUrl && !coverError ? (
+            <img
+              src={coverUrl}
+              alt="Couverture du profil"
+              onError={() => setCoverError(true)}
+              className="w-full h-full object-cover opacity-90 transition-transform duration-500 hover:scale-105"
+            />
+          ) : (
+            <div className="w-full h-full bg-gradient-to-r from-slate-950 via-slate-900 to-amber-950/50 relative">
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px]" />
+              <div className="absolute top-0 right-1/4 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-10 left-10 w-48 h-48 rounded-full bg-brand-primary/20 blur-2xl pointer-events-none" />
+            </div>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
           {/* Bouton d'édition rapide sur la bannière */}
@@ -77,11 +99,16 @@ export const DashboardHeader: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 -mt-12 sm:-mt-16 mb-4">
             {/* Avatar Superposé */}
             <div className="relative">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl bg-gradient-to-tr from-brand-primary to-brand-primary-light flex items-center justify-center text-white text-2xl sm:text-3xl font-bold ring-4 ring-white dark:ring-brand-dark-surface shadow-lg overflow-hidden shrink-0">
-                {avatarUrl ? (
-                  <img src={avatarUrl} alt={user?.name} className="w-full h-full object-cover" />
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl bg-gradient-to-tr from-brand-primary to-amber-500 flex items-center justify-center text-white text-2xl sm:text-3xl font-black ring-4 ring-white dark:ring-brand-dark-surface shadow-xl overflow-hidden shrink-0">
+                {avatarUrl && !avatarError ? (
+                  <img
+                    src={avatarUrl}
+                    alt={user?.name || 'Profil'}
+                    onError={() => setAvatarError(true)}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
-                  user?.name ? user.name.slice(0, 2).toUpperCase() : <User className="w-10 h-10" />
+                  <span>{user?.name ? user.name.slice(0, 2).toUpperCase() : <User className="w-10 h-10" />}</span>
                 )}
               </div>
             </div>
@@ -153,10 +180,15 @@ export const DashboardHeader: React.FC = () => {
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Certifié Conforme</span>
                     </>
-                  ) : (
+                  ) : isPendingVerification ? (
                     <>
                       <Clock className="w-3.5 h-3.5" />
                       <span>Vérification en cours</span>
+                    </>
+                  ) : (
+                    <>
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>Non certifié</span>
                     </>
                   )}
                 </span>
