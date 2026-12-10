@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /cockpit-system
+Disallow: /admin
+Disallow: /dashboard-admin
+Disallow: /dashboard
+
+Sitemap: https://gayabtp.ci/sitemap.xml
