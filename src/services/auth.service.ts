@@ -1,5 +1,6 @@
 import { api, setAccessToken } from './api';
 import { IUser, IProProfile, ApiResponse } from '../types';
+import { getFriendlyErrorMessage } from '../utils/errorMessages';
 
 export interface LoginPayload {
   email: string;
@@ -51,6 +52,10 @@ const extractToken = (data: AuthSuccessData): string => {
   return data.accessToken || data.tokens?.accessToken || '';
 };
 
+const toAuthError = (err: unknown, fallback: string): Error => {
+  return new Error(getFriendlyErrorMessage(err, fallback));
+};
+
 export const authService = {
   async login(payload: LoginPayload): Promise<AuthSuccessData> {
     try {
@@ -62,10 +67,7 @@ export const authService = {
       }
       throw new Error(response.data.message || 'Identifiants de connexion invalides.');
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message || error.message || 'Échec de connexion au serveur.'
-      );
+      throw toAuthError(err, 'Échec de connexion au serveur.');
     }
   },
 
@@ -81,10 +83,7 @@ export const authService = {
       }
       throw new Error(response.data.message || 'Échec de l’authentification avec Google.');
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message || error.message || 'Connexion Google impossible.'
-      );
+      throw toAuthError(err, 'Connexion Google impossible.');
     }
   },
 
@@ -101,10 +100,7 @@ export const authService = {
       }
       throw new Error(response.data.message || 'Impossible de créer votre compte particulier.');
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message || error.message || 'Erreur lors de la création du compte.'
-      );
+      throw toAuthError(err, 'Erreur lors de la création du compte.');
     }
   },
 
@@ -118,12 +114,7 @@ export const authService = {
       }
       throw new Error(response.data.message || 'Impossible de créer votre compte professionnel.');
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message ||
-          error.message ||
-          'Erreur lors de l’enregistrement professionnel.'
-      );
+      throw toAuthError(err, 'Erreur lors de l’enregistrement professionnel.');
     }
   },
 
@@ -135,12 +126,7 @@ export const authService = {
         'Si cette adresse est enregistrée, un e-mail avec votre code OTP vous a été envoyé.'
       );
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message ||
-          error.message ||
-          'Impossible d’envoyer le code de réinitialisation.'
-      );
+      throw toAuthError(err, 'Impossible d’envoyer le code de réinitialisation.');
     }
   },
 
@@ -152,12 +138,7 @@ export const authService = {
         'Votre mot de passe a été modifié avec succès. Vous pouvez vous connecter.'
       );
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message ||
-          error.message ||
-          'Code de sécurité invalide ou expiré.'
-      );
+      throw toAuthError(err, 'Code de sécurité invalide ou expiré.');
     }
   },
 
@@ -196,10 +177,7 @@ export const authService = {
       }
       throw new Error(response.data.message || 'Échec de mise à jour du profil.');
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message || error.message || 'Erreur lors de la mise à jour.'
-      );
+      throw toAuthError(err, 'Erreur lors de la mise à jour.');
     }
   },
 
@@ -208,10 +186,7 @@ export const authService = {
       const response = await api.post<ApiResponse<{ message?: string }>>('/auth/change-password', payload);
       return response.data.message || response.data.data?.message || 'Mot de passe modifié avec succès.';
     } catch (err: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
-      throw new Error(
-        error.response?.data?.message || error.message || 'Impossible de modifier le mot de passe.'
-      );
+      throw toAuthError(err, 'Impossible de modifier le mot de passe.');
     }
   },
 };

@@ -1,9 +1,18 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { getFriendlyErrorMessage } from '../utils/errorMessages';
 
-let accessToken: string | null = null;
+const TOKEN_KEY = 'gayabtp_access_token';
+let accessToken: string | null = typeof window !== 'undefined' ? localStorage.getItem(TOKEN_KEY) : null;
 
 export const setAccessToken = (token: string | null): void => {
   accessToken = token;
+  if (typeof window !== 'undefined') {
+    if (token) {
+      localStorage.setItem(TOKEN_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
+    }
+  }
 };
 
 export const getAccessToken = (): string | null => accessToken;
@@ -11,7 +20,7 @@ export const getAccessToken = (): string | null => accessToken;
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'https://gayabtp-backend.onrender.com/api/v1',
   withCredentials: true,
-  timeout: 10000,
+  timeout: 25000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -86,12 +95,16 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError as Error, null);
         setAccessToken(null);
+        if (refreshError instanceof Error) {
+          refreshError.message = getFriendlyErrorMessage(refreshError);
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
       }
     }
 
+    error.message = getFriendlyErrorMessage(error);
     return Promise.reject(error);
   }
 );
